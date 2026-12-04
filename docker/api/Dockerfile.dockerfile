@@ -20,9 +20,12 @@ RUN pip install -e .
 COPY docker/api/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
-EXPOSE 7860
+# Port par défaut (si PORT n'est pas définie). SnapDeploy injecte PORT.
+ENV PORT=8000
+EXPOSE ${PORT}
 
+# Healthcheck dynamique : lit la variable PORT
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
-    CMD python -c "import httpx; httpx.get('http://localhost:7860/health').raise_for_status()"
+    CMD python -c "import os, httpx; httpx.get(f'http://localhost:{os.environ.get(\"PORT\", 8000)}/health').raise_for_status()"
 
 ENTRYPOINT ["/entrypoint.sh"]

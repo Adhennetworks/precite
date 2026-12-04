@@ -70,3 +70,20 @@ check_predictions.py
 hf_cache_fresh/
 check_*.py
 *.xml
+
+# Debug scripts (one-shot)
+check_*.py
+force_upload_*.py
+
+# Cache HF local
+hf_cache_fresh/
+
+# Fichiers XML de test
+*.xml
+
+# Data artefacts (ne pas versionner)
+data/registry.parquet
+data/target_completeness.parquet
+data/registry.parquet
+data/target_completeness.parquet
+data/*.parquet
